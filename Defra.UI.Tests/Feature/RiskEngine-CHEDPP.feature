@@ -1647,8 +1647,8 @@ Scenario: Bulk upload update existing rules for CHEDPP - SPS-9415
 	Then the CHED-PP reports page should be displayed
 	When the user clicks the PHSI imports commodity rules report link
 	Then the View all PHSI (Import) Commodity Rules report page should be displayed
-	When the user sorts the PHSI import commodity rules table by Id descending
-	And the user ticks the Select to Delete checkbox for PHSI import commodity rule Id recorded as 'Iteration_1_RuleId'
+	And the PHSI import commodity rules table Id column should be sorted in descending order
+	When the user ticks the Select to Delete checkbox for PHSI import commodity rule Id recorded as 'Iteration_1_RuleId'
 	And the user ticks the Select to Delete checkbox for PHSI import commodity rule Id recorded as 'Iteration_2_RuleId'
 	And the user ticks the Select to Delete checkbox for PHSI import commodity rule Id recorded as 'Iteration_3_RuleId'
 	And the user ticks the Select to Delete checkbox for PHSI import commodity rule Id recorded as 'Iteration_4_RuleId'
@@ -1664,7 +1664,7 @@ Scenario: Bulk upload update existing rules for CHEDPP - SPS-9415
 	And the PHSI import commodity rule Id recorded as 'Iteration_4_RuleId' should no longer be present in the rules table
 	And the PHSI import commodity rule Id recorded as 'Iteration_5_RuleId' should no longer be present in the rules table
 	And the PHSI import commodity rules search field should be empty
-	And the PHSI import commodity rules table Id column should have no sort applied
+	And the PHSI import commodity rules table Id column should be sorted in descending order
 	When the user scrolls to the bottom of the View all PHSI (Import) Commodity Rules report page
 	Then the count of PHSI import commodity rules should be 5 less than 'InitialRuleCount'
 

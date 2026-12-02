@@ -19,6 +19,6 @@
         bool IsConfirmDeletionDialogClosed();
         bool IsRuleIdPresent(string ruleId);
         string GetSearchInputText();
-        bool IsIdColumnSorted();
+        bool IsIdColumnSortedDescending();
     }
 }
