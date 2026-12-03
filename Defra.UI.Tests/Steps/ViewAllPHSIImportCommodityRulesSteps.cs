@@ -173,11 +173,11 @@ namespace Defra.UI.Tests.Steps.IPAFF
             Assert.IsEmpty(text, $"Expected search field to be empty but found '{text}'");
         }
 
-        [Then("the PHSI import commodity rules table Id column should have no sort applied")]
-        public void ThenThePHSIImportCommodityRulesTableIdColumnShouldHaveNoSortApplied()
+        [Then("the PHSI import commodity rules table Id column should be sorted in descending order")]
+        public void ThenThePHSIImportCommodityRulesTableIdColumnShouldBeSortedInDescendingOrder()
         {
-            Assert.False(viewAllPHSIImportCommodityRulesPage!.IsIdColumnSorted(),
-                "Id column still has a sort applied (aria-sort is present) after deletion");
+            Assert.True(viewAllPHSIImportCommodityRulesPage!.IsIdColumnSortedDescending(),
+                "Id column is not sorted in descending order (aria-sort is not 'descending')");
         }
     }
 }
