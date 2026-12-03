@@ -1042,7 +1042,7 @@ Scenario: Bulk upload update existing rules for CHEDP - SPS-9420
 		| Reason                     | Reason 2                                         |
 	And the top CHED-P import commodity rule row should have Start date as today's date
 	And the user records the Id of the top CHED-P import commodity rule row as 'Iteration_2_RuleId'
-	# Submit a matching CHED-P notification in IPAFFS (Zambia / 51021100) - APP-A
+	# Submit a matching CHED-P notification in IPAFFS (New Caledonia / 51021100) - APP-A
 	When I navigate to the IPAFF application
 	Then the Your import notifications page is displayed
 	When the user clicks Create a new notification
@@ -1050,9 +1050,9 @@ Scenario: Bulk upload update existing rules for CHEDP - SPS-9420
 	When the user chooses 'Products of animal origin, germinal products or animal by-products' option
 	And the user clicks Save and continue
 	Then the Origin of the plants plant product or other objects page should be displayed
-	When the user chooses 'Zambia' from the dropdown for Country of origin
+	When the user chooses 'New Caledonia' from the dropdown for Country of origin
 	And the user clicks Save and continue
-	Then the Origin of the import page should be displayed, showing 'Zambia' as the Country of origin and Country from where consigned 
+	Then the Origin of the import page should be displayed, showing 'New Caledonia' as the Country of origin and Country from where consigned 
 	When the user chooses 'Yes' for Does this consignment conform to regulatory regulations?
 	And the user clicks Save and continue
 	Then the Description of the goods/Commodity page should be displayed
@@ -1116,7 +1116,7 @@ Scenario: Bulk upload update existing rules for CHEDP - SPS-9420
 	When the user clicks Submit notification
 	Then the Confirmation page should be displayed with the initial risk assessment
 	And the user records the CHED Reference for 'Iteration_2A'
-	# Submit a 2nd matching CHED-P notification in IPAFFS (Zambia / 51021100) - APP-B
+	# Submit a 2nd matching CHED-P notification in IPAFFS (New Caledonia / 51021100) - APP-B
 	When I navigate to the IPAFF application
 	Then the Your import notifications page is displayed
 	When the user clicks Create a new notification
@@ -1124,9 +1124,9 @@ Scenario: Bulk upload update existing rules for CHEDP - SPS-9420
 	When the user chooses 'Products of animal origin, germinal products or animal by-products' option
 	And the user clicks Save and continue
 	Then the Origin of the plants plant product or other objects page should be displayed
-	When the user chooses 'Zambia' from the dropdown for Country of origin
+	When the user chooses 'New Caledonia' from the dropdown for Country of origin
 	And the user clicks Save and continue
-	Then the Origin of the import page should be displayed, showing 'Zambia' as the Country of origin and Country from where consigned 
+	Then the Origin of the import page should be displayed, showing 'New Caledonia' as the Country of origin and Country from where consigned 
 	When the user chooses 'Yes' for Does this consignment conform to regulatory regulations?
 	And the user clicks Save and continue
 	Then the Description of the goods/Commodity page should be displayed
