@@ -150,10 +150,10 @@ namespace Defra.UI.Tests.Pages.Classes
             return searchInput.GetAttribute("value") ?? string.Empty;
         }
 
-        public bool IsIdColumnSorted()
+        public bool IsIdColumnSortedDescending()
         {
             var ariaSort = idHeader.GetAttribute("aria-sort");
-            return !string.IsNullOrEmpty(ariaSort);
+            return string.Equals(ariaSort, "descending", StringComparison.OrdinalIgnoreCase);
         }
     }
 }

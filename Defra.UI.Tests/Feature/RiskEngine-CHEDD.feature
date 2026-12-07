@@ -1290,7 +1290,7 @@ Scenario: Bulk upload update existing rules for CHEDD - SPS-9443
 		| IsTriggered    | true          |
 	And 'Iteration_5' is complete
 	# ---------- Iteration 5: Complete ----------
-	# Remove the 5 rules created by the update bulk upload
+	# Delete the 5 rules created by the update bulk upload
 	When the user clicks the 'Reports' link from the Risk Engine header menu
 	Then the Risk Engine Reports page should be displayed
 	When the user clicks the CHED-D reports link
