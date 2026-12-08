@@ -102,40 +102,40 @@ jobs:
         cleanDestinationFolder: false
         overwriteExistingFiles: true
     
-    - task: replacetokens@3
+    - task: replacetokens@6
       displayName: Replace Tokens for appsettings
       inputs:
-        rootDirectory: '$(System.DefaultWorkingDirectory)/Defra.UI.Tests'
-        targetFiles: 'appsettings.json'
+        root: '$(System.DefaultWorkingDirectory)/Defra.UI.Tests'
+        sources: 'appsettings.json'
         encoding: auto
-        writeBOM: true
-        escapeType: json
-        actionOnMissing: warn
-        keepToken: false
+        addBOM: true
+        escape: json
+        missingVarLog: warn
+        missingVarAction: none
+        tokenPattern: custom
         tokenPrefix: '#{{'
         tokenSuffix: '}}'
-        useLegacyPattern: false
-        enableTelemetry: false
+        telemetryOptout: true
 
     - powershell: |
         $jsonString = Get-Content "$(System.DefaultWorkingDirectory)/Defra.UI.Tests/appsettings.json" | Out-String
         Write-Host $jsonString
       displayName: 'Display appsettings.json'
 
-    - task: replacetokens@3
+    - task: replacetokens@6
       displayName: Replace Tokens for Power Apps configuration files
       inputs:
-        rootDirectory: '$(System.DefaultWorkingDirectory)/Defra.UI.Tests'
-        targetFiles: 'power-apps-bindings*.yml'
+        root: '$(System.DefaultWorkingDirectory)/Defra.UI.Tests'
+        sources: 'power-apps-bindings*.yml'
         encoding: auto
-        writeBOM: true
-        escapeType: json
-        actionOnMissing: warn
-        keepToken: false
+        addBOM: true
+        escape: json
+        missingVarLog: warn
+        missingVarAction: none
+        tokenPattern: custom
         tokenPrefix: '#{{'
         tokenSuffix: '}}'
-        useLegacyPattern: false
-        enableTelemetry: false
+        telemetryOptout: true
 
     - powershell: |
         $ymlString = Get-Content "$(System.DefaultWorkingDirectory)/Defra.UI.Tests/power-apps-bindings.yml" | Out-String
