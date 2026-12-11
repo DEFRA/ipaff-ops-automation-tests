@@ -1,8 +1,10 @@
 using System.Diagnostics;
 using System.Net;
-using System.Text.Json;
 using System.Text.RegularExpressions;
 using Defra.UI.Framework.Object;
+using mailinator_csharp_client;
+using mailinator_csharp_client.Models.Messages.Entities;
+using mailinator_csharp_client.Models.Messages.Requests;
 using Reqnroll;
 
 namespace Defra.UI.Tests.HelperMethods
@@ -18,8 +20,7 @@ namespace Defra.UI.Tests.HelperMethods
         private static readonly TimeSpan Timeout = TimeSpan.FromSeconds(90);
         private static readonly TimeSpan PollInterval = TimeSpan.FromSeconds(3);
 
-        private const string ApiToken = "33805b1795e14f1c9af8272c25684f49";
-        private static readonly HttpClient HttpClient = CreateHttpClient();
+        private readonly MailinatorClient _mailinatorClient = new("33805b1795e14f1c9af8272c25684f49");
 
         public string DomainName { get; } = "team707045.testinator.com";
 
@@ -34,26 +35,28 @@ namespace Defra.UI.Tests.HelperMethods
             {
                 try
                 {
-                    var inboxPath = $"domains/{Uri.EscapeDataString(DomainName)}/inboxes/{Uri.EscapeDataString(inboxIdToReadCode)}";
-                    using var inboxDoc = await GetJsonAsync($"{inboxPath}?skip=0&limit=10&sort=descending");
-
-                    if (inboxDoc.RootElement.TryGetProperty("msgs", out var messages))
+                    var inbox = await _mailinatorClient.MessagesClient.FetchInboxAsync(new FetchInboxRequest
                     {
-                        foreach (var message in messages.EnumerateArray())
+                        Domain = DomainName,
+                        Inbox = inboxIdToReadCode,
+                        Skip = 0,
+                        Limit = 10,
+                        Sort = Sort.desc
+                    });
+
+                    foreach (var message in inbox?.Messages ?? [])
+                    {
+                        var response = await _mailinatorClient.MessagesClient.FetchMessageAsync(new FetchMessageRequest
                         {
-                            var messageId = message.GetProperty("id").GetString();
-                            using var messageDoc = await GetJsonAsync($"{inboxPath}/messages/{Uri.EscapeDataString(messageId!)}");
+                            Domain = DomainName,
+                            MessageId = message.Id
+                        });
 
-                            if (!messageDoc.RootElement.TryGetProperty("parts", out var parts))
-                                continue;
-
-                            foreach (var part in parts.EnumerateArray())
-                            {
-                                var body = part.TryGetProperty("body", out var b) ? b.GetString() : null;
-                                var code = ExtractCode(body);
-                                if (!string.IsNullOrEmpty(code))
-                                    return code;
-                            }
+                        foreach (var part in response?.Parts ?? [])
+                        {
+                            var code = ExtractCode(part.Body);
+                            if (!string.IsNullOrEmpty(code))
+                                return code;
                         }
                     }
                 }
@@ -66,21 +69,6 @@ namespace Defra.UI.Tests.HelperMethods
             }
 
             throw new TimeoutException($"No confirmation code was received for {inboxIdToReadCode}@{DomainName} within {Timeout.TotalSeconds} seconds.");
-        }
-
-        private static HttpClient CreateHttpClient()
-        {
-            var client = new HttpClient { BaseAddress = new Uri("https://api.mailinator.com/api/v2/") };
-            client.DefaultRequestHeaders.TryAddWithoutValidation("Authorization", ApiToken);
-            return client;
-        }
-
-        private static async Task<JsonDocument> GetJsonAsync(string relativeUrl)
-        {
-            using var response = await HttpClient.GetAsync(relativeUrl);
-            response.EnsureSuccessStatusCode();
-            await using var stream = await response.Content.ReadAsStreamAsync();
-            return await JsonDocument.ParseAsync(stream);
         }
 
         private static string ExtractCode(string? rawBody)
