@@ -49,7 +49,6 @@ namespace Defra.UI.Tests.HelperMethods
                         var response = await _mailinatorClient.MessagesClient.FetchMessageAsync(new FetchMessageRequest
                         {
                             Domain = DomainName,
-                            Inbox = inboxIdToReadCode,
                             MessageId = message.Id
                         });
 
