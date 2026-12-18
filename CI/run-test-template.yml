@@ -102,7 +102,7 @@ jobs:
         cleanDestinationFolder: false
         overwriteExistingFiles: true
     
-    - task: replacetokens@6
+    - task: replacetokens@7
       displayName: Replace Tokens for appsettings
       inputs:
         root: '$(System.DefaultWorkingDirectory)/Defra.UI.Tests'
@@ -122,8 +122,8 @@ jobs:
         Write-Host $jsonString
       displayName: 'Display appsettings.json'
 
-    - task: replacetokens@6
-      displayName: Replace Tokens for Power Apps configuration files
+    - task: replacetokens@7
+      displayName: Replace Tokens for Power Apps
       inputs:
         root: '$(System.DefaultWorkingDirectory)/Defra.UI.Tests'
         sources: 'power-apps-bindings*.yml'
@@ -147,15 +147,9 @@ jobs:
         displayName: 'Stop and Clean all containers'
 
     - ${{ if contains(parameters.seleniumGrid, 'localhost:') }}:
-      - task: DockerCompose@0
+      - script: docker compose -f docker-compose-grid.yml -p defra-ui-tests up -d
         displayName: Run a Docker Compose command
-        inputs:
-          action: Run a Docker Compose command
-          workingDirectory: $(System.DefaultWorkingDirectory)/Defra.UI.Tests
-          dockerComposeFile: $(System.DefaultWorkingDirectory)/Defra.UI.Tests/docker-compose-grid.yml 
-          projectName: defra-ui-tests
-          qualifyImageNames: true
-          dockerComposeCommand: up -d
+        workingDirectory: $(System.DefaultWorkingDirectory)/Defra.UI.Tests
 
     - ${{ if contains(parameters.seleniumGrid, 'localhost:') }}:
       - powershell: |
@@ -376,15 +370,9 @@ jobs:
       continueOnError: true
 
     - ${{ if contains(parameters.seleniumGrid, 'localhost:') }}:
-      - task: DockerCompose@0
+      - script: docker compose -f docker-compose-grid.yml -p defra-ui-tests down
         displayName: Run a Docker Compose command
-        inputs:
-          action: Run a Docker Compose command
-          workingDirectory: $(System.DefaultWorkingDirectory)/Defra.UI.Tests
-          dockerComposeFile: $(System.DefaultWorkingDirectory)/Defra.UI.Tests/docker-compose-grid.yml 
-          projectName: defra-ui-tests
-          qualifyImageNames: true
-          dockerComposeCommand: down
+        workingDirectory: $(System.DefaultWorkingDirectory)/Defra.UI.Tests
     
     - powershell: |
         Set-Location -Path "$(System.DefaultWorkingDirectory)/Defra.UI.Tests"
